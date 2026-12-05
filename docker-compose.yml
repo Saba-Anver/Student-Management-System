@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    container_name: student-app
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_PATH=/data/students.db
+    volumes:
+      - student-data:/data
+    restart: unless-stopped
+
+volumes:
+  student-data:
