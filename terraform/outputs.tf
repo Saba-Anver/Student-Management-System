@@ -1,9 +1,9 @@
-output "container_name" {
-  description = "Name of the running container"
-  value       = docker_container.web.name
+output "node_names" {
+  description = "Names of the managed node containers"
+  value       = docker_container.node[*].name
 }
 
-output "app_url" {
-  description = "URL to open in the browser"
-  value       = "http://localhost:${var.external_port}"
+output "ssh_ports" {
+  description = "Host ports mapped to SSH on each node"
+  value       = [for c in docker_container.node : c.ports[0].external]
 }
