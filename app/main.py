@@ -3,7 +3,9 @@ import sqlite3
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-app = FastAPI(title="Student Management System")
+# app = FastAPI(title="Student Management System")
+app = FastAPI(title="Student Management System", version="1.1.0")
+
 DB_PATH = os.getenv("DB_PATH", "students.db")
 
 
@@ -62,3 +64,8 @@ def delete_student(student_id: int):
     if cur.rowcount == 0:
         raise HTTPException(status_code=404, detail="Student not found")
     return {"deleted": student_id}
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "version": "1.1.0"}
