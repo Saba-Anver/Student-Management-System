@@ -43,3 +43,8 @@ def test_delete_nonexisting_student(client):
     response = client.delete("/students/999")
     assert response.status_code == 404
     assert response.json()["detail"] == "Student not found"
+
+def test_health(client):
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json()["status"] == "ok"
